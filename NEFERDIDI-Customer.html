@@ -2060,12 +2060,12 @@ function basket(){
 }
 function tickets(){
  const st=statuses();
- return (feed.length?feed.map(o=>'<div class="box"><div class="line"><b dir="ltr">#'+safe(o.id.slice(0,8).toUpperCase())+'</b><span class="badge">'+st[o.status]+'</span></div><div class="fine">'+label(Number(o.branch)-1)+' · '+new Date(o.time).toLocaleTimeString()+'</div>'+(o.status<5?'<div class="countdown">'+st.slice(0,5).map((_,j)=>'<i class="'+(j<=o.status?'done':'')+'"></i>').join('')+'</div>':'')+o.rows.map(r=>line(r)).join('')+'<p class="pay">'+money(o.total)+'</p></div>').join(''):'<div class="box">'+t('No orders yet','لسه مفيش طلبات','暂无订单')+'</div>')+btn('menu',menu(),'wide')
+ return (feed.length?feed.map(o=>'<div class="box"><div class="line"><b style="font-size:24px" dir="ltr">#'+safe(o.number??o.id.slice(0,8).toUpperCase())+'</b><span class="badge">'+st[o.status]+'</span></div><div class="fine">'+label(Number(o.branch)-1)+' · '+new Date(o.time).toLocaleString(document.documentElement.lang,{timeZone:'Africa/Cairo',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+'</div>'+(o.status<5?'<div class="countdown">'+st.slice(0,5).map((_,j)=>'<i class="'+(j<=o.status?'done':'')+'"></i>').join('')+'</div>':'')+o.rows.map(r=>line(r)).join('')+'<p class="pay">'+money(o.total)+'</p></div>').join(''):'<div class="box">'+t('No orders yet','لسه مفيش طلبات','暂无订单')+'</div>')+btn('menu',menu(),'wide')
 }
 function show(v,keep=false){
  view=v;const y=keep?dlg.scrollTop:0;
  panel.innerHTML='<p class="fine">'+t('Pick Up test · No real purchase. Status refreshes every 5 seconds.','تجربة استلام من الفرع · مفيش شراء فعلي. الحالة بتتحدّث كل ٥ ثواني.','仅供测试，每5秒刷新。')+'</p><div class="tabs-p">'+Object.entries(tabs()).map(([k,l])=>btn(k,l,v===k?'on':'')).join('')+'</div>'+(v==='item'?product():v==='cart'?basket():tickets())+'<p class="err" role="alert"></p>';
- if(!dlg.open)dlg.showModal();dlg.scrollTop=y
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=y;if(v==='track'&&!keep&&!sending)syncFeed()
 }
 function selectItem(p){
  draft={id:p.id,size:0,add:[],qty:1};
